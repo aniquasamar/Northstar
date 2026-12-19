@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f4">
+    <title>Northstar | Operations</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#overview" aria-label="Northstar overview">
+          <span class="brand-mark">N</span>
+          <span class="brand-copy">Northstar<small>OPERATIONS</small></span>
+        </a>
+        <nav class="workspace-nav" aria-label="Workspace">
+          <span class="nav-label">WORKSPACE</span>
+          <a href="#overview" class="nav-item active"><span class="nav-icon">▦</span><span>Overview</span></a>
+          <a href="#services" class="nav-item"><span class="nav-icon">⌁</span><span>Services</span></a>
+          <a href="#reports" class="nav-item"><span class="nav-icon">◷</span><span>Usage reports</span></a>
+          <a href="#settings" class="nav-item"><span class="nav-icon">⚙</span><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-profile">
+          <div class="avatar">AM</div>
+          <div><strong>Alex Morgan</strong><small>Operations lead</small></div>
+        </div>
+      </aside>
+
+      <main class="main" id="overview">
+        <div class="topline">
+          <div class="breadcrumb">Workspace <span>›</span> <strong>Overview</strong></div>
+          <div class="top-actions"><span class="data-status"><i></i>Local dataset</span><div class="avatar">AM</div></div>
+        </div>
+
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">SERVICE OPERATIONS</p>
+            <h1>Usage Overview</h1>
+            <p class="subtitle">Requests, reliability, latency, and spend across your services.</p>
+          </div>
+          <div class="filters" aria-label="Usage filters">
+            <label class="filter-control"><span class="sr-only">Service</span><select id="serviceFilter"><option value="all">All services</option></select></label>
+            <label class="filter-control"><span class="sr-only">Region</span><select id="regionFilter"><option value="all">All regions</option></select></label>
+            <label class="date-control"><span class="sr-only">Start date</span><input id="fromDate" type="date"></label>
+            <span class="date-separator">to</span>
+            <label class="date-control"><span class="sr-only">End date</span><input id="toDate" type="date"></label>
+            <button class="button button-secondary" id="exportButton" type="button">Export CSV</button>
+          </div>
+        </header>
+
+        <div class="data-note" id="dataNote">Loading usage data…</div>
+        <div class="section-heading">At a glance <span id="periodLabel"></span></div>
+        <section class="metric-grid" id="metrics" aria-live="polite"></section>
+
+        <section class="dashboard-grid">
+          <article class="panel chart-panel" id="reports">
+            <div class="panel-heading">
+              <div><h2>Requests over time</h2><p>Daily request volume in the selected period</p></div>
+              <span class="legend"><i></i>Requests</span>
+            </div>
+            <div class="chart" id="chart"><svg role="img" aria-label="Daily requests chart"></svg><div class="chart-tooltip" id="chartTooltip"></div></div>
+            <div class="chart-summary" id="chartSummary"></div>
+            <div class="insight" id="insight" aria-live="polite"></div>
+          </article>
+          <article class="panel service-panel" id="services">
+            <div class="panel-heading"><div><h2>Service health</h2><p>Error rate by service</p></div><span class="subtle-label">Selected period</span></div>
+            <div class="service-list" id="serviceList"></div>
+          </article>
+        </section>
+
+        <section class="panel table-panel" aria-labelledby="breakdownTitle">
+          <div class="table-heading"><div><h2 id="breakdownTitle">Service breakdown</h2><p>Daily usage by service and region; p95 is the mean of reported daily p95 values</p></div><span class="subtle-label" id="rowCount"></span></div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Service</th><th>Region</th><th>Requests</th><th>Errors</th><th>Error rate</th><th title="Mean of reported daily p95 values; not recomputed from request-level latency">Avg daily p95</th><th>Cost</th></tr></thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel settings-panel" id="settings">
+          <div><h2>Dashboard settings</h2><p>Choose when a service should be flagged for a reliability review.</p></div>
+          <label for="thresholdInput">Error-rate watch threshold</label>
+          <div class="setting-control"><input id="thresholdInput" type="number" min="0.1" max="20" step="0.1" value="1.5"><span>%</span><button id="saveSettings" class="button button-secondary" type="button">Save threshold</button><span id="settingsSaved" aria-live="polite"></span></div>
+        </section>
+
+        <footer class="footer"><span>Northstar Operations</span><span id="updatedAt">Local JSON dataset</span></footer>
+      </main>
+    </div>
+  </body>
+</html>

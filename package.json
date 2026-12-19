@@ -1,0 +1,13 @@
+{
+  "name": "northstar-operations-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Operations dashboard backed by the assignment service usage dataset",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
